@@ -64,7 +64,7 @@ house number in the picture itself is still there. (Face blurring is a maybe-som
 
 ## iPhone / web version
 
-1. Open the web app's address in Safari (published from this repo via GitHub Pages once the repo is public;
+1. Open **https://kultrshok.github.io/scrubgnome-face/** in Safari (published from this repo via GitHub Pages;
    see `.github/workflows/pages.yml`).
 2. Tap **Share → Add to Home Screen**. Twig gets his own icon and works offline after the first visit.
 3. **Pick photos** → choose **Browse** to pick from Files (that hands over the untouched original). The
