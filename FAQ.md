@@ -1,56 +1,56 @@
 # Scrubgnome-Face: FAQ
 
-Photo application (Android and web).
+*Twig's answers to the usual questions. Photo edition (Android app + iPhone web app).*
 
-## General
+## The basics
 
-**Removed data**
-GPS location, date, time and time zone, phone make, model and lens, serial numbers, owner names, preview thumbnails, edit history, motion-photo video and captions. Picture data is not re-encoded.
+**What does it do?**
+It strips the hidden data out of photos before you share them: GPS location, date, time and time zone, phone make, model and lens, serial numbers, owner names, hidden preview thumbnails, edit history, motion-photo video clips and captions. The picture itself isn't touched. Nothing is re-encoded.
 
-**Uploads**
-None. The Android app has no internet permission; the web page's security policy blocks sending data.
+**Does it upload my photos?**
+No. The Android app has no internet permission, and the iPhone web page is locked so it can't send data anywhere. Everything happens on your phone.
 
-**Formats**
-JPEG, PNG, WebP, GIF, HEIC/HEIF and AVIF. RAW/DNG and TIFF require desktop Scrubgnome.
+**Which formats?**
+JPEG, PNG, WebP, GIF, HEIC/HEIF (iPhone) and AVIF. RAW/DNG and TIFF need desktop Scrubgnome.
 
-**Batches**
-Select any number of photos and select **Scrub all**.
+**Can I do a batch?**
+Yes. Pick as many as you like and tap **Scrub all**.
 
-**Orientation and colour**
-The orientation tag and colour profile are retained.
+**Why do my photos still look right side up and the same colour?**
+On purpose. Twig keeps the orientation tag and the colour profile; everything else hidden goes.
 
-**Preview thumbnail**
-Many photos contain a small preview image. After cropping, it can still show the **uncropped original**. It is removed.
+**What's this about a hidden thumbnail?**
+Many photos carry a small preview image inside them. If you cropped the photo, that preview can still show the **uncropped original**. Twig removes it.
 
-## iPhone and web version
+## iPhone
 
-**Installation**
-Open `https://kultrshok.github.io/scrubgnome-face/` in Safari and select **Share → Add to Home Screen**. It works offline after the first visit.
+**How do I install it?**
+Open **kultrshok.github.io/scrubgnome-face** in Safari, then tap **Share → Add to Home Screen**. It works offline after the first visit.
 
-**Photo Library or Browse**
-**Browse** (Files) supplies the original file. The Photo Library can supply a converted copy.
+**Photo Library or Browse?**
+**Browse** (Files) hands over the untouched original. The Photo Library may give a converted copy, which is still fine to scrub.
 
-**Saving clean photos**
-Select **Save / share → Save Image**.
+**How do I save the clean photos?**
+**Save / share → Save Image** puts them back in Photos.
 
-**Home-screen icon after an update**
-iOS does not refresh home-screen icons. Delete the home-screen application and add it again from Safari.
+**The icon didn't change after an update.**
+iOS doesn't refresh home-screen icons. Delete the home-screen app and add it again from Safari.
 
 ## Android
 
-**Installation**
-Download the APK from **Releases** (or **Actions → latest Build APK → Artifacts**), open it and allow installation once. Requires Android 10 or later. Clean copies are saved to `Pictures/Scrubgnome/`.
+**How do I install it?**
+Download the APK from **Releases** (or **Actions → latest Build APK → Artifacts**), open it, and allow installs once. Needs Android 10 or newer. Clean copies go to `Pictures/Scrubgnome/`.
 
-**Photo location permission**
-Android hides GPS data from applications without this permission. It is needed only to display the coordinates; GPS data is removed either way.
+**Why does it ask for "access to photo locations"?**
+Android hides GPS from apps unless you allow this. Allowing it lets Twig *show* you where the photo says it was taken. Say no and he still scrubs the GPS; he just can't show you the coordinates first.
 
 ## Limits
 
-**Anonymity**
-Only hidden data is removed. Faces, street signs, house numbers and reflections in the picture remain.
+**Is my photo now anonymous?**
+Only the hidden data is gone. Faces, street signs, house numbers, reflections and anything else *in the picture* are still there. Face blurring is a maybe-someday idea.
 
-**A photo is not saved**
-Each clean copy is re-scanned and is not saved if data remains. Use desktop Scrubgnome, and report a reproducible case as described in [Bug Fixes](Bug%20Fixes.md).
+**Twig refused to save a photo.**
+After scrubbing, Twig re-scans every clean copy and won't save one if anything survived. Try desktop Scrubgnome, and if it's reproducible, file a bug (see the Bug Fixes doc).
 
 ---
 Author: kultrshok · MIT License · Generated with AI

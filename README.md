@@ -1,31 +1,33 @@
 # Scrubgnome-Face
 
-Scrubgnome-Face removes hidden metadata from photos before they are shared. It is the photo application of the Scrubgnome family: [Scrubgnome](https://github.com/kultrshok/scrubgnome) (desktop) and [Scrubgnome Away from Home](https://github.com/kultrshok/scrubgnome-afh) (video).
+*Twig's photo edition. Strip the snitchy metadata out of your photos before you post them.*
 
-1. **Pick** one or more photos, or share them to "Scrub with Twig" from the gallery.
-2. **Review** what each discloses: location, time, device, identity and hidden extras.
-3. **Scrub & save** clean copies to `Pictures/Scrubgnome/` with random file names.
-4. **Share or upload** the clean copies.
+> "Great gears! That photo is blabbing where you stood, when, and with what. Hand it over." — Twig
 
-| Edition | Description |
-|---|---|
-| Android app | Installed APK with no internet permission |
-| Web version (`web/`) | iPhone and other browsers; works offline once added to the home screen; its security policy blocks sending data |
+Scrubgnome-Face is the photo member of the Scrubgnome family, alongside desktop
+[Scrubgnome](https://github.com/kultrshok/scrubgnome) and the video app
+[Scrubgnome Away from Home](https://github.com/kultrshok/scrubgnome-afh). It does one job well:
 
-All processing is on the device. See also the [FAQ](FAQ.md) and [Bug Fixes](Bug%20Fixes.md).
+1. **Pick** photos (or *Share* them to "Scrub with Twig" from your gallery). One or a whole batch.
+2. **See** what each one is leaking, in plain words: where, when, what phone, who, and hidden extras.
+3. **Scrub & save** clean copies to `Pictures/Scrubgnome/` with random filenames.
+4. **Share / upload** the clean copies.
 
-## Contents
+**Two flavours, same brain:**
+- **Android app**: install the APK.
+- **Web version for iPhone / any browser** (`web/`): open the page in Safari, tap *Share → Add to Home Screen*,
+  and it works like an app, even offline. It reads your photos locally and never uploads them; the page's
+  security policy forbids it from sending data anywhere.
 
-- [Removed data](#removed-data)
-- [Android installation](#android-installation)
-- [iPhone and web version](#iphone-and-web-version)
-- [Building](#building)
-- [Project layout](#project-layout)
-- [License](#license)
+**Privacy promise:** the Android app has **no internet permission at all**. Everything happens on your phone.
 
-## Removed data
+**Questions or problems?** See the [FAQ](FAQ.md) and [Bug Fixes](Bug%20Fixes.md).
 
-| Data | Location in file | Action |
+---
+
+## What gets removed
+
+| Leak | Where it hides | What Twig does |
 |---|---|---|
 | GPS location | EXIF GPS block, XMP, IPTC city/country | removed |
 | Date & time (and your time zone) | EXIF DateTime*, OffsetTime*, GPS date, XMP, PNG tIME | removed |
@@ -38,57 +40,53 @@ All processing is on the device. See also the [FAQ](FAQ.md) and [Bug Fixes](Bug%
 | Comments & captions | JPEG/GIF comments, PNG text, IPTC captions | removed |
 | The filename | `PXL_20261107_183522.jpg` *is* a timestamp | clean copy gets `photo_<random>.jpg` |
 
-**Retained:** the orientation tag and the colour profile.
+**Kept:** the orientation tag, so photos don't turn sideways, plus the colour profile, so colours don't shift.
 
-**Lossless in all formats:** JPEG, PNG, WebP and GIF are rebuilt around their untouched compressed
+**Lossless, every format:** JPEG, PNG, WebP and GIF are rebuilt around their untouched compressed
 picture data. HEIC/HEIF (iPhone) and AVIF are cleaned **in place**: the metadata items are overwritten
-with an empty stand-in of the same size, so every pointer in the file stays valid. No pixel is
-re-encoded. Each result is re-scanned and is not saved if any data remains.
+with an empty stand-in of the same size, so every pointer in the file stays valid. Not one pixel is
+re-encoded. After scrubbing, Twig re-scans the result and refuses to save it if anything survived.
 
 Supported: JPEG, PNG, WebP, GIF, HEIC/HEIF, AVIF. Not supported: RAW/DNG, TIFF (use desktop Scrubgnome).
 
-> [!NOTE]
-> Only hidden data is removed. Faces, street signs, house numbers and reflections in the picture remain.
+**What it can't do:** it removes *hidden* information only. A street sign, a face, a reflection or your
+house number in the picture itself is still there. (Face blurring is a maybe-someday idea.)
 
-## Android installation
+## Install (no app store needed)
 
-Requires Android 10 or later. No app store is needed.
+1. Open the repo's **Actions** tab → newest green **Build APK** run → download **ScrubgnomeFace-apk** (a zip holding the APK).
+   Tagged versions also show up under **Releases**.
+2. Copy the APK to your phone and tap it. Android will ask you to allow installs from that app (Files/Chrome). Allow it once.
+3. Requires **Android 10 or newer**.
+4. On first use Twig asks for **access to photo locations**. That lets him *show* you the real GPS
+   (Android hides it from apps otherwise). Saying no is fine: he scrubs the GPS either way, he just can't
+   show you the coordinates.
 
-1. Download the APK from **Releases**, or from **Actions** → newest successful **Build APK** run → **ScrubgnomeFace-apk** (a zip containing the APK).
-2. Copy it to the phone, open it and allow installation from that application once.
-3. Grant **access to photo locations** to display the GPS coordinates found.
+## iPhone / web version
 
-> [!NOTE]
-> Android hides GPS data from applications without this permission. If refused, the GPS data is still removed but cannot be displayed.
+1. Open **https://kultrshok.github.io/scrubgnome-face/** in Safari (published from this repo via GitHub Pages;
+   see `.github/workflows/pages.yml`).
+2. Tap **Share → Add to Home Screen**. Twig gets his own icon and works offline after the first visit.
+3. **Pick photos** → choose **Browse** to pick from Files (that hands over the untouched original). The
+   Photo Library option may give Twig a converted copy, which is still fine to scrub.
+4. **Scrub all** → **Save / share** → **Save Image** puts the clean copies in Photos.
 
-## iPhone and web version
+The JavaScript scrubber produces byte-for-byte the same output as the Android (Java) one, and both match
+desktop Scrubgnome's Photos tab for JPEG, PNG, WebP and GIF.
 
-1. Open `https://kultrshok.github.io/scrubgnome-face/` in Safari.
-2. Select **Share → Add to Home Screen**.
-3. Select **Pick photos**, then **Browse** to choose from Files.
-4. Select **Scrub all**, **Save / share**, then **Save Image**.
+## Build it yourself
 
-> [!NOTE]
-> **Browse** supplies the original file. The Photo Library option can supply a converted copy.
+**Easiest:** push to GitHub and let Actions build it (see `.github/workflows/build-apk.yml`).
+Release signing uses the same four repo secrets as Away from Home (`SG_KEYSTORE_B64`, `SG_KEYSTORE_PASS`,
+`SG_KEY_ALIAS`, `SG_KEY_PASS`). Without them you get a debug APK.
 
-The JavaScript scrubber produces byte-for-byte the same output as the Android (Java) scrubber. Both match the desktop Photos tab for JPEG, PNG, WebP and GIF.
+**Android Studio:** *File → Open* this folder, wait for Gradle sync, press ▶ with your phone plugged in
+(USB debugging on).
 
-## Building
-
-GitHub Actions builds the APK on push (`.github/workflows/build-apk.yml`). Release signing uses the repository secrets `SG_KEYSTORE_B64`, `SG_KEYSTORE_PASS`, `SG_KEY_ALIAS` and `SG_KEY_PASS`; without them a debug APK is built. In Android Studio, open the folder, wait for Gradle sync and run with a phone connected (USB debugging enabled).
-
-Self-tests require Java 17+, Node 22+, Python 3 with `pillow` and `pillow-heif`, and `exiftool`. The first scrubs generated photos and verifies them with exiftool and pixel comparison; the second also requires the JavaScript output to match the Java output.
-
-Shell:
-
-```bash
-bash tools/selftest.sh
+**Desktop self-tests** (Java 17+, Node 22+, Python 3 with `pillow` + `pillow-heif`, and `exiftool`):
 ```
-
-Shell:
-
-```bash
-bash tools/web-selftest.sh
+bash tools/selftest.sh        # Java core: scrub generated photos, verify with exiftool + pixel compare
+bash tools/web-selftest.sh    # also: JS must match Java byte-for-byte
 ```
 
 ## Project layout
